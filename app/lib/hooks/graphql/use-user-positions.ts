@@ -42,7 +42,6 @@ export interface UserPosition {
       supplyAssetsUsd: number | null
       rewards?: Array<{
         supplyApr?: number | null
-        id: string
         asset: {
           address: string
           symbol: string

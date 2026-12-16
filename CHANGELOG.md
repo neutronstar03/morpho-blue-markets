@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## v1.6.22 - 2026-12-16
+
+### Fixed
+- Restore position discovery and optimizer market loading after Morpho removed the legacy reward identifier.
+
 ## v1.6.21 - 2026-11-22
 
 ### Fixed

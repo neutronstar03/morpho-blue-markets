@@ -19,6 +19,10 @@ describe('production GraphQL contracts (offline snapshot)', () => {
   test('removed upstream fields fail validation in the current snapshot', () => {
     const invalid = 'query { markets(first: 1) { items { oracleAddress loanAsset { priceUsd } } } }'
     expect(validate(schema, parse(invalid)).length).toBeGreaterThan(0)
+    const invalidReward = 'query { markets(first: 1) { items { state { rewards { id } } } } }'
+    expect(validate(schema, parse(invalidReward)).map(error => error.message)).toEqual([
+      'Cannot query field "id" on type "MarketStateReward".',
+    ])
   })
   test('operations live in non-React query modules and are explicitly registered', async () => {
     for (const glob of ['app/**/*.ts', 'app/**/*.tsx', 'functions/**/*.ts', 'scripts/**/*.ts']) {
