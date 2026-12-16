@@ -59,6 +59,13 @@ describe('critical market response boundaries', () => {
     expect(result.markets.items).toHaveLength(2)
     expect(result.markets.items.map(item => item.state.netSupplyApy)).toEqual([0.1, 0.1])
   })
+  test('preserves reward APR and asset metadata from the current reward shape', () => {
+    const value = market()
+    const rewards = [{ supplyApr: 0.025, asset: { address: `0x${'f'.repeat(40)}`, symbol: 'REWARD', decimals: 18 } }]
+    value.state.rewards = rewards
+    const { items } = parseOptimizerMarketPage({ markets: { items: [value] } }, 1)
+    expect(items[0].state.rewards).toEqual(rewards)
+  })
   test('rejects malformed envelopes instead of reporting empty markets', () => {
     for (const raw of [null, {}, { markets: null }, { markets: { items: null } }, { markets: { items: [{}] } }])
       expect(() => parseMarketListResponse(raw)).toThrow(ApiContractError)

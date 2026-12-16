@@ -42,7 +42,6 @@ export const QUERY_USER_POSITIONS = gql`
             supplyShares
             supplyAssetsUsd
             rewards {
-              id
               supplyApr
               asset { address symbol decimals }
             }

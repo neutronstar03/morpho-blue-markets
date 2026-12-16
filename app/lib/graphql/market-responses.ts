@@ -82,7 +82,6 @@ export function validateSupplyRewards(value: unknown) {
     throw new ApiContractError('Invalid supply rewards')
   value.forEach((entry) => {
     const reward = object(entry, 'supply reward')
-    text(reward.id, 'reward id')
     number(reward.supplyApr, 'reward APR', true)
     asset(reward.asset, false, false)
   })

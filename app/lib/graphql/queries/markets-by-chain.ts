@@ -35,7 +35,6 @@ export interface SupplyMarketData {
     supplyAssetsUsd?: number
     rewards?: Array<{
       supplyApr?: number | null
-      id: string
       asset: {
         address: string
         symbol: string
@@ -109,7 +108,6 @@ export const QUERY_MARKETS_BY_CHAIN = gql`
           supplyShares
           supplyAssetsUsd
           rewards {
-            id
             supplyApr
             asset { address symbol decimals }
           }
